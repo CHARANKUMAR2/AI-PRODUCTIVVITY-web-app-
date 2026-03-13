@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Productivity Coach Dashboard</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-dot"></div>
+        <div>
+          <div class="brand-title">AI Productivity Coach</div>
+          <div class="brand-subtitle">Personal Focus Analytics</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <a href="#" class="nav-item active">Overview</a>
+        <a href="#top-sites" class="nav-item">Top Sites</a>
+        <a href="#activity-table" class="nav-item">Activity Log</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="focus-chip" id="focus-mode-chip">Focus Mode: OFF</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <h1>Welcome back, Chief.</h1>
+          <p class="subtitle">Your productivity command center, fully offline.</p>
+        </div>
+        <button id="toggle-focus-btn" class="toggle-focus-btn">Toggle Focus</button>
+      </header>
+
+      <section class="stats-grid">
+        <div class="stat-card primary">
+          <div class="stat-top">
+            <span class="stat-label">Productivity Score</span>
+            <span class="stat-badge" id="score-badge">0%</span>
+          </div>
+          <div class="stat-value" id="productivity-score">0%</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">Productive Time</div>
+          <div class="stat-value" id="productive-time">0m</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">Neutral Time</div>
+          <div class="stat-value" id="neutral-time">0m</div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-label">Distracting Time</div>
+          <div class="stat-value" id="distracting-time">0m</div>
+        </div>
+      </section>
+
+      <section class="content-grid">
+        <div class="panel">
+          <div class="panel-header">
+            <h2>Time Distribution</h2>
+            <p>Breakdown by productivity level</p>
+          </div>
+
+          <div class="donut-wrap">
+            <div class="donut-chart" id="donut-chart"></div>
+
+            <div class="legend">
+              <div class="legend-item">
+                <span class="legend-dot productive"></span>
+                <span>Productive</span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-dot neutral"></span>
+                <span>Neutral</span>
+              </div>
+              <div class="legend-item">
+                <span class="legend-dot distracting"></span>
+                <span>Distracting</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="panel" id="top-sites">
+          <div class="panel-header">
+            <h2>Most Visited Sites</h2>
+            <p>Top domains by time spent</p>
+          </div>
+          <div id="top-sites-list" class="bars-list"></div>
+        </div>
+      </section>
+     
+<section class="panel" id="label-analytics-panel">
+  <div class="panel-header">
+    <h2>Label Analytics</h2>
+    <p>Insights from manually labeled sessions</p>
+  </div>
+
+  <div class="label-stats-grid">
+    <div class="mini-stat-card">
+      <div class="mini-stat-label">Total Labeled</div>
+      <div class="mini-stat-value" id="labeled-total">0</div>
+    </div>
+
+    <div class="mini-stat-card">
+      <div class="mini-stat-label">Productive Labels</div>
+      <div class="mini-stat-value productive-text" id="labeled-productive">0</div>
+    </div>
+
+    <div class="mini-stat-card">
+      <div class="mini-stat-label">Neutral Labels</div>
+      <div class="mini-stat-value neutral-text" id="labeled-neutral">0</div>
+    </div>
+
+    <div class="mini-stat-card">
+      <div class="mini-stat-label">Distracting Labels</div>
+      <div class="mini-stat-value distracting-text" id="labeled-distracting">0</div>
+    </div>
+  </div>
+
+  <div class="label-insights-grid">
+    <div class="insight-box">
+      <h3>Top Productive Domains</h3>
+      <div id="top-productive-domains" class="insight-list"></div>
+    </div>
+
+    <div class="insight-box">
+      <h3>Top Distracting Domains</h3>
+      <div id="top-distracting-domains" class="insight-list"></div>
+    </div>
+  </div>
+</section>
+            <section class="panel" id="custom-rules-panel">
+  <div class="panel-header">
+    <h2>Custom Site Rules</h2>
+    <p>Override default classification for any domain</p>
+  </div>
+
+  <div class="rules-form">
+    <input
+      type="text"
+      id="rule-domain-input"
+      placeholder="Enter domain e.g. youtube.com"
+      class="rule-input"
+    />
+
+    <select id="rule-category-select" class="rule-select">
+      <option value="productive">Productive</option>
+      <option value="neutral">Neutral</option>
+      <option value="distracting">Distracting</option>
+    </select>
+
+    <button id="save-rule-btn" class="save-rule-btn">Save Rule</button>
+  </div>
+
+  <div id="custom-rules-list" class="custom-rules-list"></div>
+</section>
+<section class="panel" id="session-history-panel">
+  <div class="panel-header">
+    <h2>Recent Sessions</h2>
+    <p>Latest browsing sessions with title, duration, and focus context</p>
+  </div>
+
+  <div class="table-wrap">
+    <table>
+  <thead>
+     <tr>
+      <th>Domain</th>
+      <th>Title</th>
+      <th>Category</th>
+      <th>Focus</th>
+      <th>Duration</th>
+      <th>Manual Label</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+      <tbody id="session-history-body"></tbody>
+    </table>
+  </div>
+</section>
+
+      <section class="panel" id="activity-table">
+        <div class="panel-header">
+          <h2>Activity Log</h2>
+          <p>Sorted by highest time spent</p>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Domain</th>
+                <th>Category</th>
+                <th>Time Spent</th>
+              </tr>
+            </thead>
+            <tbody id="activity-table-body"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>AI Productivity Coach</title>
+  
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <h1>AI Productivity Coach</h1>
+    <button id="open-dashboard-btn" style="width: 100%; padding: 10px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold; background: #111827; color: white; margin-bottom: 16px;">
+      Open Dashboard
+    </button>
+
+    <div style="margin-bottom: 16px; padding: 12px; background: #f3f4f6; border-radius: 10px;">
+      <div style="font-size: 13px; margin-bottom: 8px; color: #374151;">Focus Mode</div>
+      <button id="focus-toggle-btn" style="width: 100%; padding: 10px; border: none; border-radius: 8px; cursor: pointer; font-weight: bold;">
+        Loading...
+      </button>
+    </div>
+
+    <div class="score-card">
+      <div class="score-label">Productivity Score</div>
+      <div id="productivity-score" class="score-value">0%</div>
+    </div>
+
+    <div class="summary-grid">
+      <div class="summary-box productive">
+        <div class="summary-title">Productive</div>
+        <div id="productive-time" class="summary-value">0m</div>
+      </div>
+
+      <div class="summary-box neutral">
+        <div class="summary-title">Neutral</div>
+        <div id="neutral-time" class="summary-value">0m</div>
+      </div>
+
+      <div class="summary-box distracting">
+        <div class="summary-title">Distracting</div>
+        <div id="distracting-time" class="summary-value">0m</div>
+      </div>
+    </div>
+
+    <h2>Tracked Sites</h2>
+    <ul id="activity-list"></ul>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
